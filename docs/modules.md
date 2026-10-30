@@ -266,7 +266,7 @@ An accessor must be pure configuration. `getPageName()` runs from the base const
 
 ## Serve a group through a TestKitchen experiment
 
-Registering a group puts it on the shelf; a TestKitchen experiment is what serves it to real users, and more than one experiment can be enrolled and tagged in the same request. See [./experiments.md](./experiments.md) for registering an experiment, how resolution and exposure work, the health-metrics tagging shape, and how concurrent experiments are arbitrated.
+Registering a group puts it on the shelf; a TestKitchen experiment is what serves it to real users, and more than one experiment can be enrolled in the same request. See [./experiments.md](./experiments.md) for registering an experiment, how resolution and exposure work, how to analyze one, and how concurrent experiments are arbitrated.
 
 ## Existing modules as reference
 

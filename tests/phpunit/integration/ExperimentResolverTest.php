@@ -79,7 +79,6 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 		$resolution = $this->newResolver( null, [ 'T426615' => [ 'treatment' => 'T426615' ] ] )->resolve();
 
 		$this->assertNull( $resolution->getModuleGroup() );
-		$this->assertSame( [], $resolution->getVariants() );
 	}
 
 	public function testUnenrolledResolvesNothing() {
@@ -91,7 +90,6 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 			->resolve();
 
 		$this->assertNull( $resolution->getModuleGroup() );
-		$this->assertSame( [], $resolution->getVariants() );
 	}
 
 	public function testResolveNeverFiresExposureItself() {
@@ -115,7 +113,6 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 			->resolve();
 
 		$this->assertSame( 'T426615', $resolution->getModuleGroup() );
-		$this->assertSame( [ 'T426615' => 'treatment' ], $resolution->getVariants() );
 
 		$resolution->sendExposures();
 	}
@@ -133,12 +130,11 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 			->resolve();
 
 		$this->assertNull( $resolution->getModuleGroup() );
-		$this->assertSame( [ 'T426615' => 'control' ], $resolution->getVariants() );
 
 		$resolution->sendExposures();
 	}
 
-	public function testTagOnlyExperimentBehavesLikeANonOverridingVariant() {
+	public function testExposureOnlyExperimentBehavesLikeANonOverridingVariant() {
 		$experiment = $this->mockExperiment( 'treatment' );
 		$experiment->expects( $this->once() )->method( 'sendExposure' );
 		$experimentManager = $this->mockExperimentManager( [ 'T430001' => $experiment ] );
@@ -146,7 +142,6 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 		$resolution = $this->newResolver( $experimentManager, [ 'T430001' => [] ] )->resolve();
 
 		$this->assertNull( $resolution->getModuleGroup() );
-		$this->assertSame( [ 'T430001' => 'treatment' ], $resolution->getVariants() );
 
 		$resolution->sendExposures();
 	}
@@ -183,7 +178,6 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 		$resolution->sendExposures();
 
 		$this->assertNull( $resolution->getModuleGroup() );
-		$this->assertSame( [], $resolution->getVariants() );
 		$this->assertSame(
 			1,
 			$statsHelper->count( 'special_dashboard_experiment_unroutable_total'
@@ -219,7 +213,6 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 		$resolution->sendExposures();
 
 		$this->assertSame( 'T426615', $resolution->getModuleGroup() );
-		$this->assertSame( [ 'T426615' => 'treatment' ], $resolution->getVariants() );
 		$this->assertSame(
 			1,
 			$statsHelper->count(
@@ -229,14 +222,14 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
-	public function testWinningOverrideAndTagOnlyExperimentBothLandInVariants() {
+	public function testWinningOverrideAndExposureOnlyExperimentAreBothExposed() {
 		$winner = $this->mockExperiment( 'treatment' );
 		$winner->expects( $this->once() )->method( 'sendExposure' );
-		$tagOnly = $this->mockExperiment( 'treatment' );
-		$tagOnly->expects( $this->once() )->method( 'sendExposure' );
+		$exposureOnly = $this->mockExperiment( 'treatment' );
+		$exposureOnly->expects( $this->once() )->method( 'sendExposure' );
 		$experimentManager = $this->mockExperimentManager( [
 			'T426615' => $winner,
-			'T430001' => $tagOnly,
+			'T430001' => $exposureOnly,
 		] );
 
 		$resolution = $this->newResolver(
@@ -249,9 +242,5 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 		$resolution->sendExposures();
 
 		$this->assertSame( 'T426615', $resolution->getModuleGroup() );
-		$this->assertSame(
-			[ 'T426615' => 'treatment', 'T430001' => 'treatment' ],
-			$resolution->getVariants()
-		);
 	}
 }

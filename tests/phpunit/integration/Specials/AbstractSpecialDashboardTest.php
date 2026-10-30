@@ -506,7 +506,6 @@ class AbstractSpecialDashboardTest extends SpecialPageTestBase {
 		$dashboard->getModuleGroups();
 
 		$this->assertSame( 'testDouble', $dashboard->resolvedModuleGroupName );
-		$this->assertSame( [], $dashboard->resolvedExperimentVariants );
 
 		// The same enrollment does reroute the dashboard whose manifest it is,
 		// so the assertion above is not passing because nothing is enrolled.

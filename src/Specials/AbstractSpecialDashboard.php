@@ -69,9 +69,6 @@ abstract class AbstractSpecialDashboard extends SpecialPage {
 	/** Per-request memo of getModuleGroups()'s resolved registry key (e.g. 'default'). */
 	private ?string $resolvedModuleGroupName = null;
 
-	/** Per-request memo of experiment name => assigned variant, for every assignment that took effect. */
-	private array $resolvedExperimentVariants = [];
-
 	/** Per-request memo of whether the pdo ModuleGroup override resolved this request's module group. */
 	private bool $pdoOverrideActive = false;
 
@@ -274,9 +271,6 @@ abstract class AbstractSpecialDashboard extends SpecialPage {
 			// drops the other card islands; a grouped render keeps them all.
 			'wgPersonalDashboardFocusedModule' => $isolated ? $moduleName : null,
 			'wgPersonalDashboardModuleGroup' => $this->resolvedModuleGroupName,
-			// Cast to object: an empty PHP array JSON-encodes as [], but the
-			// unenrolled case (most requests) needs {} on the wire.
-			'wgPersonalDashboardExperimentVariants' => (object)$this->resolvedExperimentVariants,
 			'wgPersonalDashboardPdoActive' => $this->pdoOverrideActive,
 			// Null in a pdo session, for the same reason as in recordTiming().
 			'wgPersonalDashboardStats' => $this->pdoOverrideActive ? null : [
@@ -358,7 +352,6 @@ abstract class AbstractSpecialDashboard extends SpecialPage {
 		$experimentGroup = $resolution->getModuleGroup();
 		if ( $experimentGroup !== null ) {
 			$resolution->sendExposures();
-			$this->resolvedExperimentVariants = $resolution->getVariants();
 			$this->resolvedModuleGroupName = $experimentGroup;
 			$this->resolvedModuleGroup = $registry[ $experimentGroup ];
 			return $this->resolvedModuleGroup;
@@ -369,7 +362,7 @@ abstract class AbstractSpecialDashboard extends SpecialPage {
 			if ( $pdoGroup !== null ) {
 				/*
 				 * pdo takes precedence over a non-overriding assignment (control,
-				 * or a tag-only experiment): no exposure fires for those
+				 * or an exposure-only experiment): no exposure fires for those
 				 * assignments, since pdo, not the experiment, decided what this
 				 * user sees.
 				 */
@@ -381,7 +374,6 @@ abstract class AbstractSpecialDashboard extends SpecialPage {
 		}
 
 		$resolution->sendExposures();
-		$this->resolvedExperimentVariants = $resolution->getVariants();
 		$baseline = $this->getBaselineModuleGroup();
 
 		if ( !array_key_exists( $baseline, $registry ) ) {

@@ -114,7 +114,7 @@
 			"packageFiles": [
 				"index.js",
 				"constants.js",
-				"experiments.js",
+				"dashboardContext.js",
 				"fetchFeed.js",
 				"utils.js",
 				"components/FeedCard.vue",

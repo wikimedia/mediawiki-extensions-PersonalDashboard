@@ -3,8 +3,8 @@
 Personal Dashboard is experimental; the details below will change.
 
 This doc covers serving a module group through a TestKitchen (TK) experiment
-and how that experiment's enrollment shows up in health metrics. It assumes
-the module group already exists; see [./modules.md](./modules.md) for
+and how to analyze it. It assumes the module group already exists; see
+[./modules.md](./modules.md) for
 registering a module and a group. This doc uses
 [BoilerPlate](https://www.mediawiki.org/wiki/Extension:BoilerPlate) as a
 stand-in for a third-party team's own extension.
@@ -19,7 +19,7 @@ An experiment needs, outside the manifest:
   [./modules.md](./modules.md)).
 - The experiment itself registered in TestKitchen's own config, under the
   **exact same name** used in the manifest — not a close variant.
-  A mismatch fails silently: TK enrolls and tags users under its own name
+  A mismatch fails silently: TK enrolls users under its own name
   just fine, but `getExperiment()` calls with `MANIFEST`'s name never find
   it, so Personal Dashboard treats every user as unenrolled. There's no
   error, unroutable counter, or log line for this case, only the
@@ -28,7 +28,7 @@ An experiment needs, outside the manifest:
   yet, since it's tempting to give the test double a distinguishing suffix
   (e.g. `my-experiment-x`) — don't; use the manifest name exactly.
 - The `mw-user` identifier type. `edge-unique` can't be read server-side, so
-  module-group routing and server-side variant tagging only work for
+  module-group routing and server-side exposure only work for
   logged-in users.
 
 ## Register the experiment
@@ -49,14 +49,13 @@ private const MANIFEST = [
 ];
 ```
 
-**Tag-only** — the experiment doesn't change what's shown, it only needs its
-assignment recorded in health metrics (for example, an experiment that
-changes something inside an existing module rather than which module group
-is served):
+**Exposure-only** — the experiment doesn't change what's shown, it only needs
+its exposure sent (for example, an experiment that changes something inside
+an existing module rather than which module group is served):
 
 ```php
 private const MANIFEST = [
-    'my-tagging-experiment' => [],
+    'my-exposure-experiment' => [],
 ];
 ```
 
@@ -65,7 +64,7 @@ Rules that apply to both: never map a variant to the baseline group
 baseline," and once a wiki's baseline varies by eligibility, naming it
 explicitly measures the wrong contrast. Order in `MANIFEST` is arbitration
 order (see "Concurrency and conflicts" below). Don't give an experiment a
-purely numeric name — see "Variant tagging in health metrics."
+purely numeric name — see "Analyzing an experiment."
 
 ## What Personal Dashboard does on each render
 
@@ -79,55 +78,40 @@ actually determined what the user saw:
 | Overriding variant, first to resolve | The override | Yes |
 | Overriding variant, preempted by an earlier one | Baseline (or `pdo`) | No |
 | Overriding variant, maps to an unregistered group | Baseline (or `pdo`) | No |
-| Non-overriding variant (`control`), or tag-only | Baseline | Yes |
-| Non-overriding variant (`control`), or tag-only, with `pdo` active | `pdo` | No |
+| Non-overriding variant (`control`), or exposure-only | Baseline | Yes |
+| Non-overriding variant (`control`), or exposure-only, with `pdo` active | `pdo` | No |
 | Not enrolled | Baseline (or `pdo`) | No |
 
-A non-overriding or tag-only assignment always gets exposure, since "no
+A non-overriding or exposure-only assignment always gets exposure, since "no
 override" is what happens regardless of any other experiment or of `pdo`.
 An overriding assignment only gets exposure when it's the one that actually
 won the module-group slot — the user never saw the effect of a preempted or
 unroutable one, so recording exposure for it would be a false positive.
 
-## Variant tagging in health metrics
+## Analyzing an experiment
 
-Every `personal-dashboard-health-metrics` event carries a JSON `action_context`
-with the resolved module group and a map of every experiment whose assignment
-took effect this render, keyed by experiment name:
+`personal-dashboard-health-metrics` stays an overall measure: it carries no
+experiment assignment. Each event has a JSON `action_context` with the
+resolved `module_group` (`{ "module_group": "boilerPlate" }`). The group can
+differ between users on the same page for reasons other than an experiment,
+such as eligibility baselines, so it isn't a cohort.
 
-```jsonc
-// Unenrolled
-{ "module_group": "default", "module_variants": {} }
+`module_group` also says which dashboard the event came from, because a group ID by convention belongs to one dashboard. That is why the instrument name stays a constant: the group already carries the distinction. TK's `page_title` contextual attribute would say the same thing, but only if the instrument's config in TK requests it.
 
-// One experiment, routing
-{ "module_group": "boilerPlate", "module_variants": { "my-experiment": "treatment" } }
+Analyze an experiment through TestKitchen's own experiment events for it, not
+through health metrics.
 
-// Two experiments enrolled at once: one routing, one tag-only
-{
-  "module_group": "boilerPlate",
-  "module_variants": { "my-experiment": "treatment", "my-tagging-experiment": "control" }
-}
-```
-
-`module_group` also says which dashboard the event came from, because a group ID by convention belongs to one dashboard. That is why the instrument name stays a constant: the group already carries the distinction.
-
-`module_group` alone can't identify a cohort: one group ID can be the
-baseline for unenrolled users, one experiment's control, and another
-experiment's treatment at the same time. Filter on `module_variants`, keyed
-by your experiment's name, not on `module_group`.
-
-Experiment names become PHP array keys and, through `module_variants`, JSON
-object keys: a purely numeric name gets reordered as an integer key and can
-confuse consumers expecting string keys. The manifest name has to match TK's
-slug exactly, so pick one with a letter in it when registering in TK.
+The manifest name has to match TK's slug exactly, and a purely numeric name
+becomes an integer PHP array key, so pick one with a letter in it when
+registering in TK.
 
 ## Concurrency and conflicts
 
-More than one experiment can be enrolled and tagged in the same request —
-that's normal. Only one can win the module-group slot: the first experiment
+More than one experiment can be enrolled in the same request, which is
+normal. Only one can win the module-group slot: the first experiment
 in `MANIFEST` order whose assignment maps to a real, registered override
 wins, and any other experiment that also resolves to an override that
-request is preempted (no tag, no exposure, per the table above).
+request is preempted (no exposure, per the table above).
 
 If your experiment is unexpectedly reporting no enrollment or unexpectedly
 losing exposures, check whether another team's experiment is also routing to
@@ -163,7 +147,7 @@ reloads. That cookie is named for the dashboard that wrote it
 one browser: pinning a module group on one of them leaves every other
 dashboard on its own baseline, and pinning both takes one tagged link each.
 `pdo` is suppressed by an active experiment override, but not by a
-non-overriding or tag-only assignment: a control-arm test account can still
+non-overriding or exposure-only assignment: a control-arm test account can still
 use `pdo`, since nothing about that assignment claims the module-group slot.
 No exposure fires when `pdo` wins — dev/QA traffic never contaminates
 analysis data.
@@ -181,9 +165,9 @@ semantics.
 | My dashboard is never rerouted, though the experiment is live | Its subclass declares no manifest; `getExperimentManifest()` defaults to none |
 | TestKitchen reports no enrollment | Name mismatch between `MANIFEST` and TK's config, or the experiment isn't using the `mw-user` identifier type |
 | Module group never served | Not registered on this wiki — check `special_dashboard_experiment_unroutable_total` |
-| Enrolled, but health metrics show no variant | `pdo` is active for this session, or the user genuinely isn't enrolled |
+| Enrolled, but no health metrics events | `pdo` is active for this session, which suppresses them |
 | `pdo` stopped applying after an upgrade | The cookie is now per dashboard; follow your `?pdo=` link again to write `pdo-<PageName>` |
-| Exposure or variant missing despite enrollment | This experiment was preempted by another routing experiment — check `special_dashboard_experiment_routing_conflicts_total` |
+| Exposure missing despite enrollment | This experiment was preempted by another routing experiment — check `special_dashboard_experiment_routing_conflicts_total` |
 
 ## See also
 

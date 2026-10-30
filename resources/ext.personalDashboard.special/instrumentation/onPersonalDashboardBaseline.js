@@ -1,4 +1,4 @@
-const { withExperimentTagging } = require( 'ext.personalDashboard.common' );
+const { withDashboardContext } = require( 'ext.personalDashboard.common' );
 
 /*
  * ext.wikimediaEvents.testKitchen comes from WikimediaEvents, which pulls in the
@@ -9,7 +9,7 @@ const { withExperimentTagging } = require( 'ext.personalDashboard.common' );
  * same instrument.
  */
 mw.loader.using( 'ext.wikimediaEvents.testKitchen' ).then( () => {
-	const instrument = withExperimentTagging( mw.testKitchen.getInstrument(
+	const instrument = withDashboardContext( mw.testKitchen.getInstrument(
 		'personal-dashboard-health-metrics'
 	) );
 	instrument.send( 'pageview' );

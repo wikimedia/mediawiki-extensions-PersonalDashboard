@@ -9,8 +9,8 @@ use MediaWiki\WikiMap\WikiMap;
 use Wikimedia\Stats\StatsFactory;
 
 /**
- * Resolves the module-group override (if any) and health-metrics variant tags
- * for every TestKitchen experiment in a manifest, against one request's
+ * Resolves the module-group override (if any) and the exposures owed for
+ * every TestKitchen experiment in a manifest, against one request's
  * enrollment. Independent of any particular special page so a future second
  * PD page can reuse it against its own module-group registry.
  *
@@ -46,7 +46,6 @@ final readonly class ExperimentResolver {
 
 		$winningModuleGroup = null;
 		$winningExperimentName = null;
-		$variants = [];
 		$pendingExposures = [];
 		$preempted = [];
 
@@ -55,7 +54,7 @@ final readonly class ExperimentResolver {
 			$assignedGroup = $experiment->getAssignedGroup();
 
 			if ( $assignedGroup === null ) {
-				// Not enrolled: nothing to tag, nothing to expose.
+				// Not enrolled: nothing to expose.
 				continue;
 			}
 
@@ -63,12 +62,11 @@ final readonly class ExperimentResolver {
 
 			if ( $override === null ) {
 				/*
-				 * Tag-only experiment, or a routing experiment's non-overriding
+				 * Exposure-only experiment, or a routing experiment's non-overriding
 				 * variant (conventionally 'control'): this assignment's effect,
 				 * no override, always happens regardless of any other
 				 * experiment, so it's exposed unconditionally.
 				 */
-				$variants[ $experimentName ] = $assignedGroup;
 				$pendingExposures[] = $experiment;
 				continue;
 			}
@@ -77,8 +75,8 @@ final readonly class ExperimentResolver {
 				/*
 				 * The manifest names a module group this wiki doesn't have: the
 				 * extension registering it isn't enabled here, or a deploy
-				 * dropped the group before pruning the manifest. No tag, no
-				 * exposure, the user won't see this experiment's effect.
+				 * dropped the group before pruning the manifest. No exposure:
+				 * the user won't see this experiment's effect.
 				 */
 				$this->recordUnroutable( $experimentName, $override );
 				continue;
@@ -89,13 +87,12 @@ final readonly class ExperimentResolver {
 				// the slot: its assignment is what the user actually sees.
 				$winningModuleGroup = $override;
 				$winningExperimentName = $experimentName;
-				$variants[ $experimentName ] = $assignedGroup;
 				$pendingExposures[] = $experiment;
 			} else {
 				/*
 				 * A second overriding experiment can't also take effect: there's
 				 * one module-group slot. The user never saw its effect, so it
-				 * gets neither a tag nor an exposure.
+				 * gets no exposure.
 				 */
 				$preempted[] = $experimentName;
 			}
@@ -105,7 +102,7 @@ final readonly class ExperimentResolver {
 			$this->recordConflicts( $winningExperimentName, $preempted, $winningModuleGroup );
 		}
 
-		return new ExperimentResolution( $winningModuleGroup, $variants, $pendingExposures );
+		return new ExperimentResolution( $winningModuleGroup, $pendingExposures );
 	}
 
 	private function recordUnroutable( string $experimentName, string $moduleGroup ): void {

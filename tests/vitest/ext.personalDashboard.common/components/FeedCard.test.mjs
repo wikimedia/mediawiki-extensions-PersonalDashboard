@@ -130,3 +130,27 @@ test( 'keeps a module class and data attribute on the rendered card', () => {
 	expect( wrapper.classes() ).toContain( 'example-feed__card' );
 	expect( wrapper.attributes( 'data-feedorigin' ) ).toStrictEqual( 'watchlist' );
 } );
+
+test( 'marks itself visited from the outside, with no click of its own', () => {
+	const wrapper = mountCard( { url: '/wiki/Foo', markVisited: true, visited: true } );
+
+	expect( wrapper.classes() ).toContain( VISITED_CLASS );
+} );
+
+test( 'ignores the visited prop without markVisited', () => {
+	const wrapper = mountCard( { url: '/wiki/Foo', visited: true } );
+
+	expect( wrapper.classes() ).not.toContain( VISITED_CLASS );
+} );
+
+test( 'hands the click on its link to whoever wants to take the card over', async () => {
+	const wrapper = mountCard( { url: '/wiki/Foo' } );
+
+	// Remove href, or happy-dom fetches the URL.
+	const link = wrapper.find( LINK_SELECTOR );
+	link.element.removeAttribute( 'href' );
+	await link.trigger( 'click' );
+
+	expect( wrapper.emitted( 'activate' ) ).toHaveLength( 1 );
+	expect( wrapper.emitted( 'activate' )[ 0 ][ 0 ] ).toBeInstanceOf( Event );
+} );

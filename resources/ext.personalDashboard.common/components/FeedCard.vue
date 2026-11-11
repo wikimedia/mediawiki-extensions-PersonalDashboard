@@ -4,7 +4,7 @@
 		:separation
 		:class="{
 			'cdx-card--is-link': url,
-			'personal-dashboard-feed__card--visited': markVisited && hasVisited
+			'personal-dashboard-feed__card--visited': markVisited && ( visited || clicked )
 		}"
 	>
 		<template #title>
@@ -14,7 +14,8 @@
 				:href="url"
 				:target="openInNewTab ? '_blank' : null"
 				:aria-label="ariaLabel"
-				@click="hasVisited = true">
+				@click="onActivate"
+			>
 			</a>
 
 			<span class="personal-dashboard-feed__card__header">
@@ -90,16 +91,35 @@ module.exports = defineComponent( {
 			type: Boolean,
 			default: false
 		},
+		// Dims the card from the module's own record of what the reader saw, for
+		// items opened somewhere other than this card's link. Needs markVisited.
+		visited: {
+			type: Boolean,
+			default: false
+		},
 		// Labels the overlay link, which has no text of its own.
 		ariaLabel: {
 			type: String,
 			default: ''
 		}
 	},
+	// The event carries the click, so a module can take the card over and open
+	// the item its own way. The link is left to do its own work until one calls
+	// preventDefault() on it.
+	emits: [ 'activate' ],
 	setup() {
 		return {
-			hasVisited: ref( false )
+			// A click on this card's own link. The card dims itself from this,
+			// thus a module that keeps no record of what the reader opened needs
+			// no state of its own.
+			clicked: ref( false )
 		};
+	},
+	methods: {
+		onActivate( event ) {
+			this.clicked = true;
+			this.$emit( 'activate', event );
+		}
 	}
 } );
 </script>

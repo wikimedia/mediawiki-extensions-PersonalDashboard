@@ -15,4 +15,15 @@ function formatTimestamp( rawTimestamp ) {
 	return formatRelativeTimeOrDate( new Date( Date.parse( rawTimestamp ) ) );
 }
 
-module.exports = { formatTimestamp, stripMarkup };
+/*
+ * The click a router link would act on: a primary click, unmodified, that
+ * nothing has handled yet. A modifier or middle click means "open this
+ * somewhere else", which is the link's own job. Mirrors vue-router's internal
+ * guardEvent, which it doesn't export.
+ */
+function isPlainClick( event ) {
+	return !event.defaultPrevented && event.button === 0 &&
+		!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
+module.exports = { formatTimestamp, isPlainClick, stripMarkup };

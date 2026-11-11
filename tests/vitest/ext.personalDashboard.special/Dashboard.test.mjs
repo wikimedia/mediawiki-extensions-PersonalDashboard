@@ -3,8 +3,11 @@ import { mount, enableAutoUnmount } from '@vue/test-utils';
 import { ref } from 'vue';
 
 const isNarrow = ref( false );
-vi.mock( 'ext.personalDashboard.common', () => ( {
-	useViewport: () => ( { isNarrow } )
+vi.mock( 'ext.personalDashboard.common', async () => ( {
+	useViewport: () => ( { isNarrow } ),
+	// The real helpers: the dashboard reads isPlainClick from here, and a
+	// second copy of that rule in this file would stop proving anything.
+	utils: await import( '/resources/ext.personalDashboard.common/utils.js' )
 } ) );
 
 import Dashboard from '/resources/ext.personalDashboard.special/Dashboard.vue';
@@ -203,14 +206,19 @@ test( 'no active module leaves the dialog closed and untitled', () => {
 	expect( dialog.props( 'title' ) ).toBe( '' );
 } );
 
-test( 'a step hash leaves the module dialog shut for the module to own', () => {
+test( 'a step hash on a module route keeps that module\'s dialog open under it', () => {
 	const dialog = mountDashboard( { module: 'ext.example.two', hash: '#a-step', narrow: true } )
 		.findComponent( ModuleDialog );
-	expect( dialog.props( 'open' ) ).toBe( false );
+	expect( dialog.props( 'open' ) ).toBe( true );
 } );
 
-test( 'a step hash suppresses both the dialog and the frame at a wide viewport', () => {
+test( 'a step hash on a module route keeps the frame at a wide viewport', () => {
 	const wrapper = mountDashboard( { module: 'ext.example.two', hash: '#a-step' } );
+	expect( wrapper.findComponent( FocusedFrame ).exists() ).toBe( true );
+} );
+
+test( 'a step hash with no module of its own opens nothing', () => {
+	const wrapper = mountDashboard( { hash: '#a-step', narrow: true } );
 	expect( wrapper.findComponent( ModuleDialog ).props( 'open' ) ).toBe( false );
 	expect( wrapper.findComponent( FocusedFrame ).exists() ).toBe( false );
 } );

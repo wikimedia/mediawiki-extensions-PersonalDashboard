@@ -31,7 +31,7 @@ Client-side, each island carries both names: `name` for the ResourceLoader modul
 
 The client knows only the published slug, while the server resolves every localized one, so `activeName()` has a last fallback: where the segment places no island and the server named a focused module for this very URL, it takes the server's word. Without it a cold load of a non-published alias would render the focused page and then open no dialog over it at a narrow viewport. The fallback is scoped to a focused render; on the grouped dashboard an unplaceable segment still opens nothing.
 
-A subpath deeper than the first segment (`policies/neutral-point-of-view`) is a step within that module, not dashboard-app routing: the slug replaces the first segment and nothing else. It rides in the URL hash and the module reads it for itself (`BaseModule::acceptsFocusedSubPath()`/`setFocusedSubPath()` server-side for the no-JS destination; the module's own client router for anything deeper). `Dashboard.vue` explicitly keeps the module dialog shut when `$route.hash` is set, so a module's own deep link doesn't collide with the card dialog opening over it.
+A subpath deeper than the first segment (`policies/neutral-point-of-view`) is a step within that module, not dashboard-app routing: the slug replaces the first segment and nothing else. It rides in the URL hash and the module reads it for itself (`BaseModule::acceptsFocusedSubPath()`/`setFocusedSubPath()` server-side for the no-JS destination; the module's own client router for anything deeper). `Dashboard.vue` reads no hash at all: a hash with no module segment, such as a policy hash on the grouped dashboard, falls through the segment check and opens nothing, and a hash on a module's own route leaves that module's presentation alone. ModeratorToolkit's Review Changes relies on the second half of that — it pushes `#diff/<revid>` for its diff preview ([T440982](https://phabricator.wikimedia.org/T440982)) and the feed has to still be behind the preview when it closes. The rule before this one blanked `activeName` on any hash, which tore the dialog or the frame down for the life of the step.
 
 ## Reaching a focused module
 
@@ -54,7 +54,9 @@ A wide viewport takes a third presentation for a soft nav into a module that is 
 | grouped, card click | false | null | X | - | X | yes |
 | focused subpage cold load | true | X | X | open | - | no |
 | focused subpage cold load | false | X | X | - | - | no (server already right) |
-| step hash | any | any | '' | closed | - | no |
+| step hash, no module | any | any | '' | closed | - | no |
+| step hash on a module route | true | any | X | open | - | no |
+| step hash on a module route | false | null | X | - | X | yes |
 
 That dialog, which only ever opens at a narrow viewport, has nowhere to close back onto: a focused render has no dashboard behind it. So `backHref` resolves the dashboard's own URL through the router, and the dialog header's arrow is a real link to it rather than a close button. Escape and the backdrop bypass that link, so the `open` setter makes the same trip with `window.location.assign()`. The frame never needs this branch: it only ever shows over a live grouped dashboard, so `onFrameBack()` can always just push `/`.
 

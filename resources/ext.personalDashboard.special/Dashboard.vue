@@ -41,7 +41,8 @@ const {
 	DIALOG_HEADER_TARGET_ID,
 	FRAME_HEADER_TARGET_ID
 } = require( './teleportTargets.js' );
-const { useViewport } = require( 'ext.personalDashboard.common' );
+const { useViewport, utils } = require( 'ext.personalDashboard.common' );
+const { isPlainClick } = utils;
 
 // The server's card wrapper, which outlives this app and holds every card.
 const CARD_CONTAINER = '.personal-dashboard-container';
@@ -58,17 +59,6 @@ const CONTAINER_REPLACED = 'personal-dashboard-container__replaced';
  */
 function normaliseRoute( segment ) {
 	return ( segment || '' ).replace( /_/g, ' ' ).trim().toLowerCase();
-}
-
-/*
- * The click a router link would act on: a primary click, unmodified, that
- * nothing has handled yet. A modifier or middle click means "open this
- * somewhere else", which is the link's own job. Mirrors vue-router's internal
- * guardEvent, which it doesn't export.
- */
-function isPlainClick( event ) {
-	return !event.defaultPrevented && event.button === 0 &&
-		!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
 // The server owns the group and card tree now; this app owns only the
@@ -101,14 +91,18 @@ module.exports = defineComponent( {
 	},
 	computed: {
 		activeName() {
-			// A step within a module lives in the URL hash and belongs to that
-			// module's own routing, not the dashboard app's dialog: for example, a
-			// policy hash like #neutral-point-of-view opens ModeratorToolkit's
-			// policies walkthrough, so the module dialog must stay shut over its card.
-			if ( this.$route.hash ) {
-				return '';
-			}
 			/*
+			 * A step within a module lives in the URL hash and belongs to that
+			 * module's own routing, not the dashboard app's. The hash is read
+			 * nowhere here: a hash with no module segment, such as a policy
+			 * hash on the grouped dashboard, falls through the segment check
+			 * below and opens nothing, while a hash on a module's own route
+			 * leaves that module's presentation alone. ModeratorToolkit's Review
+			 * Changes pushes #diff/<revid> for its preview and needs the feed
+			 * to still be there underneath when the preview closes (T440982);
+			 * blanking the name on any hash used to tear the dialog or the
+			 * frame down for the life of the step.
+			 *
 			 * Only a known island opens a presentation; an unknown or
 			 * server-rendered name in the path would otherwise open an empty,
 			 * untitled one. A focused whole-page load names its module here too:

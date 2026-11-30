@@ -40,7 +40,7 @@ use Wikimedia\Rdbms\SelectQueryBuilder;
 class MostEditedFeedSource extends ChangesListFeedSource {
 
 	/** How many of the viewer's most edited pages to search with. */
-	private const int SEED_PAGE_LIMIT = 5;
+	private const int SEED_PAGE_LIMIT = 10;
 
 	private const int RELATED_PAGES_PER_SEED = 10;
 

@@ -129,21 +129,24 @@ class MostEditedFeedSourceTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 'mostedited-' . $item['revid'], $item['id'] );
 	}
 
-	public function testSearchesWithTheFiveMostEditedPagesOneAtATime() {
+	public function testSearchesWithTheTenMostEditedPagesOneAtATime() {
 		$viewer = $this->getTestUser()->getUser();
 
-		// Six pages, edited a descending number of times, so the page that
-		// misses the cut is unambiguous.
-		foreach ( [ 6, 5, 4, 3, 2, 1 ] as $index => $edits ) {
-			for ( $edit = 1; $edit <= $edits; $edit++ ) {
-				$this->editPage( "Subject $index", "revision $edit", '', NS_MAIN, $viewer );
-			}
+		// Eleven pages, so the page that misses the cut is unambiguous. The
+		// ten edited twice make the cut, the one edited once does not.
+		for ( $index = 0; $index < 10; $index++ ) {
+			$this->editPage( "Subject $index", 'revision 1', '', NS_MAIN, $viewer );
+			$this->editPage( "Subject $index", 'revision 2', '', NS_MAIN, $viewer );
 		}
+		$this->editPage( 'Subject Eleven', 'revision 1', '', NS_MAIN, $viewer );
 
 		$this->getItems( $viewer );
 
 		$this->assertSame(
-			[ 'Subject_0', 'Subject_1', 'Subject_2', 'Subject_3', 'Subject_4' ],
+			[
+				'Subject_0', 'Subject_1', 'Subject_2', 'Subject_3', 'Subject_4',
+				'Subject_5', 'Subject_6', 'Subject_7', 'Subject_8', 'Subject_9',
+			],
 			$this->searchedFor
 		);
 	}
@@ -209,15 +212,22 @@ class MostEditedFeedSourceTest extends MediaWikiIntegrationTestCase {
 	public function testBreaksATieOnTheMostEditedPagesByName() {
 		$viewer = $this->getTestUser()->getUser();
 
-		// Six pages, one edit each, so only the tie-break decides the five.
-		foreach ( [ 'Foxtrot', 'Bravo', 'Echo', 'Alfa', 'Delta', 'Charlie' ] as $page ) {
+		// Eleven pages, one edit each, so only the tie-break decides the ten.
+		$pages = [
+			'Kilo', 'Foxtrot', 'Bravo', 'Echo', 'Alfa', 'Delta',
+			'Charlie', 'Golf', 'Hotel', 'India', 'Juliett',
+		];
+		foreach ( $pages as $page ) {
 			$this->editPage( $page, 'one edit', '', NS_MAIN, $viewer );
 		}
 
 		$this->newSource()->getItems( new FeedRequest( $viewer, 10 ) );
 
 		$this->assertSame(
-			[ 'Alfa', 'Bravo', 'Charlie', 'Delta', 'Echo' ],
+			[
+				'Alfa', 'Bravo', 'Charlie', 'Delta', 'Echo',
+				'Foxtrot', 'Golf', 'Hotel', 'India', 'Juliett',
+			],
 			$this->searchedFor
 		);
 	}

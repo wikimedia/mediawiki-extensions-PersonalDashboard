@@ -81,7 +81,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 	 * @param bool $mayHaveMore
 	 * @return FeedSourceResult
 	 */
-	private function result( array $items, bool $mayHaveMore = false ): FeedSourceResult {
+	private function buildResult( array $items, bool $mayHaveMore = false ): FeedSourceResult {
 		return new FeedSourceResult( $items, $mayHaveMore );
 	}
 
@@ -109,9 +109,9 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testSplitsTheLimitEvenlyWhenEverySourceHasEnough() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
-			'b' => $this->result( $this->items( 'b', 10, 20 ) ),
-			'c' => $this->result( $this->items( 'c', 10, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
+			'b' => $this->buildResult( $this->items( 'b', 10, 20 ) ),
+			'c' => $this->buildResult( $this->items( 'c', 10, 20 ) ),
 		], 9 );
 
 		$this->assertCount( 9, $merged->items );
@@ -123,9 +123,9 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testGivesTheLeftoverSlotsToTheEarlierSources() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
-			'b' => $this->result( $this->items( 'b', 10, 20 ) ),
-			'c' => $this->result( $this->items( 'c', 10, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
+			'b' => $this->buildResult( $this->items( 'b', 10, 20 ) ),
+			'c' => $this->buildResult( $this->items( 'c', 10, 20 ) ),
 		], 10 );
 
 		$this->assertSame(
@@ -136,8 +136,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testIgnoresHowManyItemsASourceHasWhenDividingTheSlots() {
 		$merged = ( new FeedMerger() )->merge( [
-			'busy' => $this->result( $this->items( 'busy', 100, 28 ) ),
-			'quiet' => $this->result( $this->items( 'quiet', 5, 10 ) ),
+			'busy' => $this->buildResult( $this->items( 'busy', 100, 28 ) ),
+			'quiet' => $this->buildResult( $this->items( 'quiet', 5, 10 ) ),
 		], 6 );
 
 		$this->assertSame(
@@ -148,9 +148,9 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testRedistributesTheShareOfAnEmptySource() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
-			'empty' => $this->result( [] ),
-			'c' => $this->result( $this->items( 'c', 10, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
+			'empty' => $this->buildResult( [] ),
+			'c' => $this->buildResult( $this->items( 'c', 10, 20 ) ),
 		], 9 );
 
 		$this->assertCount( 9, $merged->items );
@@ -162,8 +162,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testTakesUpTheShareOfASourceThatRunsOutPartway() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
-			'short' => $this->result( $this->items( 'short', 1, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
+			'short' => $this->buildResult( $this->items( 'short', 1, 20 ) ),
 		], 6 );
 
 		$this->assertSame(
@@ -174,8 +174,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testReturnsEverythingWhenTheSourcesCannotFillTheLimit() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 2, 20 ) ),
-			'b' => $this->result( $this->items( 'b', 1, 10 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 2, 20 ) ),
+			'b' => $this->buildResult( $this->items( 'b', 1, 10 ) ),
 		], 50 );
 
 		$this->assertCount( 3, $merged->items );
@@ -183,7 +183,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testTakesTheNewestItemsFromWithinEachSource() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
 		], 2 );
 
 		$this->assertSame( [ 'a 0', 'a 1' ], $this->keys( $merged->items ) );
@@ -191,8 +191,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testReturnsTheSelectionNewestFirstRegardlessOfSourceOrder() {
 		$merged = ( new FeedMerger() )->merge( [
-			'older' => $this->result( $this->items( 'older', 3, 10 ) ),
-			'newer' => $this->result( $this->items( 'newer', 3, 28 ) ),
+			'older' => $this->buildResult( $this->items( 'older', 3, 10 ) ),
+			'newer' => $this->buildResult( $this->items( 'newer', 3, 28 ) ),
 		], 6 );
 
 		$timestamps = array_map(
@@ -209,8 +209,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		$stamp = '2024-06-01T00:00:00Z';
 
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [ $this->item( 'a', 'Shared', $stamp ) ] ),
-			'b' => $this->result( [ $this->item( 'b', 'Shared', $stamp ) ] ),
+			'a' => $this->buildResult( [ $this->item( 'a', 'Shared', $stamp ) ] ),
+			'b' => $this->buildResult( [ $this->item( 'b', 'Shared', $stamp ) ] ),
 		], 9 );
 
 		$this->assertCount( 1, $merged->items );
@@ -223,8 +223,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		$stamp = '2024-06-01T00:00:00Z';
 
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [ $this->item( 'a', 'Shared', $stamp ) ] ),
-			'b' => $this->result( [
+			'a' => $this->buildResult( [ $this->item( 'a', 'Shared', $stamp ) ] ),
+			'b' => $this->buildResult( [
 				$this->item( 'b', 'Shared', $stamp ),
 				$this->item( 'b', 'B Only', '2024-05-31T00:00:00Z' ),
 			] ),
@@ -235,7 +235,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testReturnsNothingForAZeroLimit() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
 		], 0 );
 
 		$this->assertSame( [], $merged->items );
@@ -253,7 +253,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		$items = $this->items( 'a', 3, 10 );
 		$before = $this->keys( $items );
 
-		( new FeedMerger() )->merge( [ 'a' => $this->result( $items ) ], 1 );
+		( new FeedMerger() )->merge( [ 'a' => $this->buildResult( $items ) ], 1 );
 
 		$this->assertSame( $before, $this->keys( $items ) );
 	}
@@ -264,7 +264,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		$stamp = '2024-06-01T00:00:00Z';
 
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [
+			'a' => $this->buildResult( [
 				$this->item( 'a', null, $stamp ),
 				$this->item( 'a', null, $stamp ),
 			] ),
@@ -277,8 +277,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		// Not the last item the source offered — the last one the merge used.
 		// Resuming from anything else would skip or repeat items.
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
-			'b' => $this->result( $this->items( 'b', 10, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
+			'b' => $this->buildResult( $this->items( 'b', 10, 20 ) ),
 		], 4 );
 
 		$takenFromA = array_values( array_filter(
@@ -299,13 +299,13 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		$shared = $this->item( 'b', 'Shared', $stamp );
 
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [
+			'a' => $this->buildResult( [
 				$this->item( 'a', 'Shared', $stamp ),
 				$this->item( 'a', 'A Only', '2026-05-31T00:00:00Z' ),
 			] ),
 			// Offers only what 'a' already contributed, and says it has more
 			// behind it, so it stays in the token for the next page.
-			'b' => $this->result( [ $shared ], true ),
+			'b' => $this->buildResult( [ $shared ], true ),
 		], 2 );
 
 		$this->assertSame(
@@ -324,11 +324,11 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		$lastSkipped = $this->item( 'c', 'Q', '2026-05-31T00:00:00Z' );
 
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [ $this->item( 'a', 'P', '2026-06-01T00:00:00Z' ) ] ),
-			'b' => $this->result( [ $this->item( 'b', 'Q', '2026-05-31T00:00:00Z' ) ] ),
+			'a' => $this->buildResult( [ $this->item( 'a', 'P', '2026-06-01T00:00:00Z' ) ] ),
+			'b' => $this->buildResult( [ $this->item( 'b', 'Q', '2026-05-31T00:00:00Z' ) ] ),
 			// Both of these duplicate what 'a' and 'b' just contributed, and it
 			// reports more behind them, so it stays in the token.
-			'c' => $this->result( [ $firstSkipped, $lastSkipped ], true ),
+			'c' => $this->buildResult( [ $firstSkipped, $lastSkipped ], true ),
 		], 3 );
 
 		$this->assertSame( [ 'P', 'Q' ], $this->keys( $merged->items ), 'c contributed nothing' );
@@ -352,11 +352,11 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		$skipped = $this->item( 'b', 'Shared', '2026-05-30T00:00:00Z' );
 
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [
+			'a' => $this->buildResult( [
 				$this->item( 'a', 'A One', '2026-06-02T00:00:00Z' ),
 				$this->item( 'a', 'Shared', '2026-05-31T00:00:00Z' ),
 			] ),
-			'b' => $this->result( [ $taken, $skipped ], true ),
+			'b' => $this->buildResult( [ $taken, $skipped ], true ),
 		], 4 );
 
 		$this->assertSame( [ 'A One', 'B Only', 'Shared' ], $this->keys( $merged->items ) );
@@ -370,8 +370,8 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 	public function testReportsNoCursorForASourceThatContributedNothing() {
 		// The endpoint keeps whatever cursor it already had for that source.
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
-			'empty' => $this->result( [] ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
+			'empty' => $this->buildResult( [] ),
 		], 3 );
 
 		$this->assertNull( $merged->cursors['empty'] );
@@ -380,7 +380,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testReportsMoreWhenItemsWereLeftUnconsumed() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 10, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 10, 20 ) ),
 		], 2 );
 
 		$this->assertTrue( $merged->hasMore['a'] );
@@ -388,7 +388,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testReportsMoreWhenTheSourceSaysSoEvenIfAllWereUsed() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 2, 20 ), true ),
+			'a' => $this->buildResult( $this->items( 'a', 2, 20 ), true ),
 		], 10 );
 
 		$this->assertCount( 2, $merged->items );
@@ -397,7 +397,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testReportsExhaustedWhenEverythingWasUsedAndTheSourceAgrees() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 2, 20 ), false ),
+			'a' => $this->buildResult( $this->items( 'a', 2, 20 ), false ),
 		], 10 );
 
 		$this->assertFalse( $merged->hasMore['a'] );
@@ -405,7 +405,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testReportsOneServedKeyForEachItemItSelected() {
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( $this->items( 'a', 3, 20 ) ),
+			'a' => $this->buildResult( $this->items( 'a', 3, 20 ) ),
 		], 2 );
 
 		$this->assertCount( 2, $merged->servedKeys );
@@ -421,7 +421,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		// the moment it is used as an array key. About one hash in forty is all
 		// digits, and hex2bin() in the token rejects an int outright.
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [ $this->item( 'a', 'Page 46', '2024-06-01T10:00:00Z' ) ] ),
+			'a' => $this->buildResult( [ $this->item( 'a', 'Page 46', '2024-06-01T10:00:00Z' ) ] ),
 		], 10 );
 
 		$this->assertSame( [ '97740147' ], $merged->servedKeys );
@@ -431,7 +431,7 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 		// A null key means never merge me away, so there is nothing to record and
 		// nothing a later page could match against.
 		$merged = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [ $this->item( 'a', null, '2024-06-01T10:00:00Z' ) ] ),
+			'a' => $this->buildResult( [ $this->item( 'a', null, '2024-06-01T10:00:00Z' ) ] ),
 		], 10 );
 
 		$this->assertCount( 1, $merged->items );
@@ -440,14 +440,14 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testSkipsWhatThePageBeforeAlreadyServed() {
 		$first = ( new FeedMerger() )->merge( [
-			'b' => $this->result( [ $this->item( 'b', 'shared', '2024-06-01T10:00:00Z' ) ] ),
+			'b' => $this->buildResult( [ $this->item( 'b', 'shared', '2024-06-01T10:00:00Z' ) ] ),
 		], 10 );
 		$this->assertSame( [ 'shared' ], $this->keys( $first->items ) );
 
 		// Source a holds its own copy of the same thing. Nothing in this merge has
 		// seen it, so only what the first page recorded can stop it.
 		$second = ( new FeedMerger() )->merge( [
-			'a' => $this->result( [
+			'a' => $this->buildResult( [
 				$this->item( 'a', 'shared', '2024-06-01T10:00:00Z' ),
 				$this->item( 'a', 'fresh', '2024-06-01T09:00:00Z' ),
 			] ),
@@ -458,12 +458,12 @@ class FeedMergerTest extends MediaWikiUnitTestCase {
 
 	public function testTheCursorAdvancesPastWhatThePageBeforeServed() {
 		$served = ( new FeedMerger() )->merge( [
-			'b' => $this->result( [ $this->item( 'b', 'shared', '2024-06-01T10:00:00Z' ) ] ),
+			'b' => $this->buildResult( [ $this->item( 'b', 'shared', '2024-06-01T10:00:00Z' ) ] ),
 		], 10 )->servedKeys;
 
 		$copy = $this->item( 'a', 'shared', '2024-06-01T10:00:00Z' );
 		$merged = ( new FeedMerger() )->merge(
-			[ 'a' => $this->result( [ $copy ] ) ], 10, $served
+			[ 'a' => $this->buildResult( [ $copy ] ) ], 10, $served
 		);
 
 		$this->assertSame( [], $merged->items );

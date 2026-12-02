@@ -20,7 +20,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 * @param array $modules Module entries
 	 * @return array
 	 */
-	private function groups( array $modules ): array {
+	private function createGroups( array $modules ): array {
 		return [
 			[
 				'name' => 'main',
@@ -44,7 +44,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testASlugResolvesToItsModule() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 		] ) );
 
@@ -54,7 +54,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testTheFullModuleNameStillResolves() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 		] ) );
 
@@ -62,7 +62,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testAModuleWithNoSlugRoutesAtItsName() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true ],
 		] ) );
 
@@ -71,7 +71,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testAnUnknownSegmentResolvesToNothing() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 		] ) );
 
@@ -80,7 +80,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testRouteForFallsBackToAnUnknownName() {
-		$map = ModuleRouteMap::build( $this->groups( [] ) );
+		$map = ModuleRouteMap::build( $this->createGroups( [] ) );
 
 		$this->assertSame( 'ext.example.absent', $map->routeFor( 'ext.example.absent' ) );
 	}
@@ -92,7 +92,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 * @dataProvider provideEquivalentSegments
 	 */
 	public function testASlugMatchesEverySpellingOfItself( string $segment ) {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'my-impact' ],
 		] ) );
 
@@ -113,7 +113,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 * one over, and the full-name fallback can never be argued away.
 	 */
 	public function testAModuleNameIsNotMatchedLoosely() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true ],
 		] ) );
 
@@ -121,7 +121,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testTheFirstClaimOnASlugWins() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.one.impact', 'enabled' => true, 'slug' => 'impact' ],
 			[ 'name' => 'ext.two.impact', 'enabled' => true, 'slug' => 'impact' ],
 		] ) );
@@ -144,7 +144,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 * @dataProvider provideMalformedSlugs
 	 */
 	public function testAMalformedSlugIsRefused( $slug ) {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => $slug ],
 		] ) );
 
@@ -171,7 +171,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 * like a module in the same group could never be reached.
 	 */
 	public function testASlugShadowedByAModuleNameIsRefused() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'impact', 'enabled' => true ],
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 		] ) );
@@ -182,7 +182,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testAModuleKeepsTheFirstSlugItWasGiven() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 			[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'work' ],
 		] ) );
@@ -197,7 +197,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 * module renders is the special page's question, asked later.
 	 */
 	public function testADisabledModuleStillHasARoute() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'name' => 'ext.example.impact', 'enabled' => false, 'slug' => 'impact' ],
 		] ) );
 
@@ -212,7 +212,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	}
 
 	public function testAnEntryWithNoNameIsSkipped() {
-		$map = ModuleRouteMap::build( $this->groups( [
+		$map = ModuleRouteMap::build( $this->createGroups( [
 			[ 'enabled' => true, 'slug' => 'impact' ],
 			[ 'name' => '', 'enabled' => true ],
 		] ) );
@@ -222,7 +222,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 
 	public function testALocalizedSlugResolvesAndIsWhatGetsPublished() {
 		$map = ModuleRouteMap::build(
-			$this->groups( [
+			$this->createGroups( [
 				[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 			] ),
 			$this->lookup( [ 'impact' => [ 'wirkung', 'auswirkung' ] ] )
@@ -240,7 +240,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 
 	public function testALocalizedSlugIsMatchedUnderscoredAndInAnyCase() {
 		$map = ModuleRouteMap::build(
-			$this->groups( [
+			$this->createGroups( [
 				[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 			] ),
 			$this->lookup( [ 'impact' => [ 'tác động' ] ] )
@@ -256,7 +256,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 */
 	public function testACanonicalSlugOutranksAnotherModulesAlias() {
 		$map = ModuleRouteMap::build(
-			$this->groups( [
+			$this->createGroups( [
 				[ 'name' => 'ext.one.work', 'enabled' => true, 'slug' => 'work' ],
 				[ 'name' => 'ext.two.impact', 'enabled' => true, 'slug' => 'impact' ],
 			] ),
@@ -269,7 +269,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 
 	public function testASlugThatWouldEatTheSubPathIsRefused() {
 		$map = ModuleRouteMap::build(
-			$this->groups( [
+			$this->createGroups( [
 				[ 'name' => 'ext.example.impact', 'enabled' => true, 'slug' => 'impact' ],
 			] ),
 			$this->lookup( [ 'impact' => [ 'my/impact' ] ] )
@@ -289,7 +289,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 
 	public function testASlugSpelledLikeAModuleInTheGroupIsRefused() {
 		$map = ModuleRouteMap::build(
-			$this->groups( [
+			$this->createGroups( [
 				[ 'name' => 'impact', 'enabled' => true ],
 				[ 'name' => 'ext.example.work', 'enabled' => true, 'slug' => 'work' ],
 			] ),
@@ -313,7 +313,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	public function testAModulePublishesOnlyASlugThatResolvesBackToIt(
 		array $modules, array $aliases, string $module, string $expected
 	) {
-		$map = ModuleRouteMap::build( $this->groups( $modules ), $this->lookup( $aliases ) );
+		$map = ModuleRouteMap::build( $this->createGroups( $modules ), $this->lookup( $aliases ) );
 
 		$this->assertSame( $expected, $map->routeFor( $module ) );
 		// Whatever it publishes has to come back to it.
@@ -360,7 +360,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 	 */
 	public function testThePreferredSlugIsPublishedWhenNothingRefusesIt() {
 		$map = ModuleRouteMap::build(
-			$this->groups( [
+			$this->createGroups( [
 				[ 'name' => 'ext.one.work', 'enabled' => true, 'slug' => 'work' ],
 			] ),
 			$this->lookup( [ 'work' => [ 'arbeit', 'werk' ] ] )
@@ -371,7 +371,7 @@ class ModuleRouteMapTest extends MediaWikiUnitTestCase {
 
 	public function testAModuleWithNoDeclaredSlugGainsNoLocalizedOnes() {
 		$map = ModuleRouteMap::build(
-			$this->groups( [
+			$this->createGroups( [
 				[ 'name' => 'ext.example.impact', 'enabled' => true ],
 			] ),
 			$this->lookup( [ 'impact' => [ 'wirkung' ] ] )

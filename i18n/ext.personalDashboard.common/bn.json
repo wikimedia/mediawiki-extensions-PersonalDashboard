@@ -7,5 +7,10 @@
 	"personal-dashboard-multi-step-dialog-progress": "$2-এর $1",
 	"personal-dashboard-multi-step-dialog-next-button": "পরবর্তী",
 	"personal-dashboard-multi-step-dialog-previous-button": "পূর্ববর্তী",
-	"personal-dashboard-multi-step-dialog-got-it-button": "বুঝেছি"
+	"personal-dashboard-multi-step-dialog-got-it-button": "বুঝেছি",
+	"personal-dashboard-feed-error": "ত্রুটি $1",
+	"personal-dashboard-feed-incomplete": "এই মুহূর্তে এটি লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।",
+	"personal-dashboard-feed-load-more": "আরও দেখান",
+	"personal-dashboard-feed-loading-more": "আরও লোড করা হচ্ছে…",
+	"personal-dashboard-feed-show-less": "কম দেখান"
 }

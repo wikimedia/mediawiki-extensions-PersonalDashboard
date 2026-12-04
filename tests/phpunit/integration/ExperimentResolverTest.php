@@ -49,12 +49,8 @@ class ExperimentResolverTest extends MediaWikiIntegrationTestCase {
 	 */
 	private function mockExperimentManager( array $experimentsByName ): ExperimentManagerInterface {
 		$experimentManager = $this->createMock( ExperimentManagerInterface::class );
-		$experimentManager->method( 'getExperiment' )->willReturnMap(
-			array_map(
-				static fn ( $name, $experiment ) => [ $name, $experiment ],
-				array_keys( $experimentsByName ),
-				array_values( $experimentsByName )
-			)
+		$experimentManager->method( 'getExperiment' )->willReturnCallback(
+			static fn ( string $name ) => $experimentsByName[$name]
 		);
 		return $experimentManager;
 	}

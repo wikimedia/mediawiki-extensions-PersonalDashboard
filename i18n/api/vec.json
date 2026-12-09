@@ -1,0 +1,34 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"rest-module-personaldashboard.v0-title": "API del Paneło personałe",
+	"rest-module-personaldashboard.v0-desc": "Feed de atività resente pai modułi de PersonalDashboard",
+	"personal-dashboard-rest-endpoint-summary-feed": "Otien i ełementi del feed da łe fonti domandà",
+	"personal-dashboard-rest-endpoint-desc-feed": "El torna un feed unìo de ełementi da łe fonti domandà, coi pì resenti par primi.",
+	"personal-dashboard-rest-param-desc-feed-sources": "[Fonti del feed](https://www.mediawiki.org/wiki/Extension:PersonalDashboard/API#Sources) da doparar, separà da `|`. I ełementi i xe distribuìi uniformemente tra łe fonti.",
+	"personal-dashboard-rest-param-desc-feed-limit": "Nùmaro màsimo de ełementi da tornar",
+	"personal-dashboard-rest-param-desc-feed-continue": "Token opaco da na resposta presedente, par recuperar ła pàjina seghente del steso feed.",
+	"personal-dashboard-rest-schema-desc-feed-items": "El feed, coi ełementi pì resenti prima e distribuìo uniformemente tra łe fonti domandà.",
+	"personal-dashboard-rest-schema-desc-feed-continue": "Token da tornar cofà `continue` par ła pàjina seghente. Asente quando che tute łe fonti łe xe esaurìe.",
+	"personal-dashboard-rest-property-desc-id": "Identifegador de sto ełemento, ùnego fra tute łe fonti inte na resposta.",
+	"personal-dashboard-rest-property-desc-feedorigin": "Nome de ła fonte del feed da cui sto ełemento el vien.",
+	"personal-dashboard-rest-property-desc-title": "Tìtoło de ła pàjina canbià.",
+	"personal-dashboard-rest-property-desc-revid": "ID de ła revizion de sto canbiamento.",
+	"personal-dashboard-rest-property-desc-pageid": "ID de ła pàjina canbià.",
+	"personal-dashboard-rest-property-desc-old-revid": "ID de ła revizion da cui xe stà fato sto canbiamento, o `null` se el canbiamento el ga creà ła pàjina.",
+	"personal-dashboard-rest-property-desc-user": "Nome de l’utensa che ła ga fato el canbiamento, o el so indiriso IP se no ła gaveva fato l’aceso.",
+	"personal-dashboard-rest-property-desc-timestamp": "Quando che el canbiamento el xe stà fato, in formato ISO 8601.",
+	"personal-dashboard-rest-property-desc-newlen": "Dimension de ła pàjina dopo el canbiamento, in byte.",
+	"personal-dashboard-rest-property-desc-oldlen": "Dimension de ła pàjina prima del canbiamento, in byte.",
+	"personal-dashboard-rest-property-desc-parsedcomment": "Riassunto del canbiamento cofà HTML elaborà. Vodo se el riassunto el te xe sconto.",
+	"personal-dashboard-rest-property-desc-description": "Descrision curta de ła pàjina. Voda se ła pàjina no ła ghe n’ha.",
+	"personal-dashboard-rest-property-desc-minor": "Se el canbiamento el xe stà segnà cofà minor.",
+	"personal-dashboard-rest-property-desc-bot": "Se el canbiamento el xe stà fato da un bot.",
+	"personal-dashboard-rest-property-desc-new": "Se el canbiamento el ga creà ła pàjina.",
+	"personal-dashboard-rest-property-desc-tags": "Tag de canbiamento aplicà al canbiamento.",
+	"personal-dashboard-rest-property-desc-oresscores": "Punteji de aprendimento automàtego par el canbiamento, par modeło e clase. Vodo se el canbiamento no’l ghe n’ha.",
+	"personal-dashboard-rest-feed-bad-continue": "El vałor continue no’l se połe doparar qua. Domanda el feed de novo sensa sto vałor."
+}

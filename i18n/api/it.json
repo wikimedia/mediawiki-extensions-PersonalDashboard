@@ -1,0 +1,9 @@
+{
+	"@metadata": {
+		"authors": [
+			"Beta16"
+		]
+	},
+	"personal-dashboard-rest-property-desc-revid": "ID versione di questa modifica.",
+	"personal-dashboard-rest-property-desc-newlen": "Dimensione della pagina dopo la modifica, in byte."
+}

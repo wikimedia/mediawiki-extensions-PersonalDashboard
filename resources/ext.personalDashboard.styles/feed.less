@@ -52,8 +52,8 @@
 }
 
 .personal-dashboard-feed__card {
-	// Codex styles the focus of the link card itself, but here the overlay link
-	// inside the card gets the focus.
+	// Codex styles the focus of a card that is itself a link. With overlayLink,
+	// FeedCard adds the link class by hand, and the overlay link gets the focus.
 	&.cdx-card--is-link:has( .personal-dashboard-feed__card__link:focus-visible ) {
 		border-color: @border-color-progressive--focus;
 		box-shadow: @box-shadow-inset-small @box-shadow-color-progressive--focus;
@@ -70,8 +70,6 @@
 	}
 
 	.cdx-card__text {
-		width: @size-full;
-
 		// Lifted above the overlay link so slotted links and buttons stay clickable.
 		a:not( .personal-dashboard-feed__card__link ),
 		.cdx-button {

@@ -2,14 +2,22 @@
 	<cdx-card
 		class="personal-dashboard-feed__card"
 		:separation
+		:url="isCardLink ? url : ''"
+		:target="isCardLink && openInNewTab ? '_blank' : null"
+		:aria-label="isCardLink && ariaLabel ? ariaLabel : null"
 		:class="{
-			'cdx-card--is-link': url,
+			'cdx-card--is-link': hasOverlayLink,
 			'personal-dashboard-feed__card--visited': markVisited && ( visited || clicked )
 		}"
+		@click="onCardClick"
 	>
+		<template v-if="$slots[ 'header-start' ]" #header-start>
+			<slot name="header-start"></slot>
+		</template>
+
 		<template #title>
 			<a
-				v-if="url"
+				v-if="hasOverlayLink"
 				class="personal-dashboard-feed__card__link"
 				:href="url"
 				:target="openInNewTab ? '_blank' : null"
@@ -19,8 +27,16 @@
 			</a>
 
 			<span class="personal-dashboard-feed__card__header">
-				<slot name="header"></slot>
+				<!-- The header alias keeps titles until GrowthExperiments and ModeratorToolkit
+				use #title on a train. Remove it then (T447010). -->
+				<slot name="title">
+					<slot name="header"></slot>
+				</slot>
 			</span>
+		</template>
+
+		<template v-if="$slots[ 'header-end' ]" #header-end>
+			<slot name="header-end"></slot>
 		</template>
 
 		<template v-if="$slots.meta" #description>
@@ -39,6 +55,10 @@
 			<slot name="description"></slot>
 		</template>
 
+		<template v-if="$slots.footer" #footer>
+			<slot name="footer"></slot>
+		</template>
+
 		<template v-if="$slots[ 'supporting-text' ]" #supporting-text>
 			<slot name="supporting-text"></slot>
 		</template>
@@ -50,12 +70,12 @@ const { defineComponent, ref } = require( 'vue' );
 const { CdxCard } = require( '../codex.js' );
 
 /**
- * The shared feed card chrome: the Codex card, the whole-card overlay link and
- * its stacking context, the visited state, and the header/meta/description rows
- * a feed item is laid out in.
+ * The shared feed card chrome: the Codex card, the whole-card link, the visited
+ * state, and the Codex card slots a feed item is laid out in, plus the meta row.
  *
- * The whole card is one click target as an overlay rather than a wrapping <a>:
- * inner links (the page title, the editor, a comment permalink) have to stay
+ * By default the Codex card itself is the link. A card with links or buttons
+ * inside sets overlayLink instead: the link is then an overlay, because inner
+ * links (the page title, the editor, a comment permalink) have to stay
  * separately clickable, and nesting them inside an anchor is invalid HTML.
  *
  * A module fills the slots from its own item shape and keeps its own class on
@@ -97,7 +117,15 @@ module.exports = defineComponent( {
 			type: Boolean,
 			default: false
 		},
-		// Labels the overlay link, which has no text of its own.
+		// Draws the whole-card link as an overlay inside the card, and does not
+		// make the card itself a link. Set it on a card with links or buttons
+		// inside, because a link cannot contain other links or buttons.
+		overlayLink: {
+			type: Boolean,
+			default: false
+		},
+		// Labels the whole-card link. The overlay link has no text of its own,
+		// so it needs a label. A card that is itself a link reads its own text.
 		ariaLabel: {
 			type: String,
 			default: ''
@@ -115,7 +143,22 @@ module.exports = defineComponent( {
 			clicked: ref( false )
 		};
 	},
+	computed: {
+		hasOverlayLink() {
+			return this.overlayLink && !!this.url;
+		},
+		isCardLink() {
+			return !this.overlayLink && !!this.url;
+		}
+	},
 	methods: {
+		// The overlay link has its own click handler, so only a card that is
+		// itself a link handles the click here.
+		onCardClick( event ) {
+			if ( this.isCardLink ) {
+				this.onActivate( event );
+			}
+		},
 		onActivate( event ) {
 			this.clicked = true;
 			this.$emit( 'activate', event );

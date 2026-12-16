@@ -6,7 +6,7 @@
 		:anchor="anchor"
 		:title="title"
 		:use-close-button="true"
-		:use-bottom-sheet="true"
+		use-bottom-sheet="responsive"
 		placement="bottom-end">
 		<slot></slot>
 	</cdx-popover>

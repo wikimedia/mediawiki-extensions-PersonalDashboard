@@ -31,7 +31,7 @@ test( 'a narrow viewport gets a bottom sheet instead', async () => {
 	expect( popover.exists() ).toBe( true );
 	// Without this the panel floats beside the anchor on a phone, which is what
 	// the design replaced.
-	expect( popover.props( 'useBottomSheet' ) ).toBe( true );
+	expect( popover.props( 'useBottomSheet' ) ).toBe( 'responsive' );
 	expect( wrapper.findComponent( { name: 'CdxDialog' } ).exists() ).toBe( false );
 } );
 

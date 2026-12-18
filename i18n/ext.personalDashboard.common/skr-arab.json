@@ -1,11 +1,17 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"personal-dashboard-multi-step-dialog-progress": "$2 وچوں $1",
 	"personal-dashboard-multi-step-dialog-next-button": "اڳلا",
 	"personal-dashboard-multi-step-dialog-previous-button": "پچھلا",
 	"personal-dashboard-multi-step-dialog-got-it-button": "سمجھ آڳئی",
+	"personal-dashboard-feed-error": "خرابی $1",
+	"personal-dashboard-feed-incomplete": "ہݨ ایہ لوڈ نئیں تھی سڳیا۔ بعد وچ دوبارہ کوشش کرو۔",
+	"personal-dashboard-feed-load-more": "ٻیا ݙکھاؤ",
+	"personal-dashboard-feed-loading-more": "ٻیا لوڈ تھیندا پیا ہے…",
 	"personal-dashboard-feed-show-less": "گھٹ ݙکھاؤ"
 }

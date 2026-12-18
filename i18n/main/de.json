@@ -2,7 +2,6 @@
 	"@metadata": {
 		"authors": []
 	},
-	"personal-dashboard-back-to-dashboard": "Zurück zum Dashboard",
 	"personal-dashboard-beta-info-chip-text": "Beta",
 	"personal-dashboard-desc": "Ein experimentelles Dashboard für Moderatoren",
 	"personal-dashboard-module-no-js-fallback": "Einige Teile dieses Dashboards werden nur angezeigt, wenn JavaScript in deinem Browser aktiviert ist.",

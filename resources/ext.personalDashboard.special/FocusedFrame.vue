@@ -15,7 +15,7 @@
 
 <script>
 const { defineComponent } = require( 'vue' );
-const FocusedHeader = require( './FocusedHeader.vue' );
+const { FocusedHeader } = require( 'ext.personalDashboard.common' );
 const { FRAME_TARGET_ID, FRAME_HEADER_TARGET_ID } = require( './teleportTargets.js' );
 
 module.exports = defineComponent( {

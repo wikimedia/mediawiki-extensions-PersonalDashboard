@@ -1,5 +1,6 @@
 const FeedCard = require( './components/FeedCard.vue' );
 const FeedPanel = require( './components/FeedPanel.vue' );
+const FocusedHeader = require( './components/FocusedHeader.vue' );
 const ModuleHeaderMenu = require( './components/ModuleHeaderMenu.vue' );
 const ModulePanel = require( './components/ModulePanel.vue' );
 const MultiStepDialog = require( './components/MultiStepDialog.vue' );
@@ -14,6 +15,7 @@ module.exports = {
 	FeedCard,
 	FeedPanel,
 	fetchFeed,
+	FocusedHeader,
 	FULL_LIMIT,
 	ModuleHeaderMenu,
 	ModulePanel,

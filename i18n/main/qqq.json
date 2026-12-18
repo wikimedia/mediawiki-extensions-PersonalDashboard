@@ -5,7 +5,6 @@
 			"Jsn.sherman"
 		]
 	},
-	"personal-dashboard-back-to-dashboard": "Accessible label for the link in a focused module page's header that returns to the dashboard the module was opened from.",
 	"personal-dashboard-beta-info-chip-text": "Text within an info chip that indicates that this extension is in its Beta version",
 	"personal-dashboard-desc": "{{desc|name=PersonalDashboard|url=https://www.mediawiki.org/wiki/Extension:PersonalDashboard}}",
 	"personal-dashboard-module-no-js-fallback": "Warning message shown when JavaScript is disabled. Some cards on the dashboard are rendered on the server and display without JavaScript; others only fill in after JavaScript loads, and this message explains why those appear empty.",

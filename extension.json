@@ -50,37 +50,24 @@
 			"localBasePath": "resources/ext.personalDashboard.special",
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
-				"CdxButton",
-				"CdxDialog",
-				"CdxIcon"
+				"CdxDialog"
 			],
 			"packageFiles": [
 				"init.js",
 				"App.vue",
 				"Dashboard.vue",
 				"FocusedFrame.vue",
-				"FocusedHeader.vue",
 				"IslandMount.vue",
 				"ModuleDialog.vue",
 				"mediaWikiHistory.js",
 				"teleportTargets.js",
 				"instrumentation/onPersonalDashboardBaseline.js",
-				"../ext.personalDashboard.common/stats.js",
-				{
-					"name": "icons.json",
-					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
-					"callbackParam": [
-						"cdxIconArrowPrevious"
-					]
-				}
+				"../ext.personalDashboard.common/stats.js"
 			],
 			"dependencies": [
 				"vue",
 				"personaldashboard-vue-router",
 				"ext.personalDashboard.common"
-			],
-			"messages": [
-				"personal-dashboard-back-to-dashboard"
 			]
 		},
 		"ext.personalDashboard.common": {
@@ -101,6 +88,7 @@
 				"mediawiki.DateFormatter"
 			],
 			"messages": [
+				"personal-dashboard-back-to-dashboard",
 				"personal-dashboard-multi-step-dialog-progress",
 				"personal-dashboard-multi-step-dialog-next-button",
 				"personal-dashboard-multi-step-dialog-previous-button",
@@ -119,6 +107,7 @@
 				"utils.js",
 				"components/FeedCard.vue",
 				"components/FeedPanel.vue",
+				"components/FocusedHeader.vue",
 				"components/ModuleHeaderMenu.vue",
 				"components/ModulePanel.vue",
 				"components/MultiStepDialog.vue",
@@ -129,6 +118,7 @@
 					"name": "icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
+						"cdxIconArrowPrevious",
 						"cdxIconClose",
 						"cdxIconCollapse",
 						"cdxIconEllipsis",

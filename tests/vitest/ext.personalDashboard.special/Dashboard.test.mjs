@@ -7,7 +7,9 @@ vi.mock( 'ext.personalDashboard.common', async () => ( {
 	useViewport: () => ( { isNarrow } ),
 	// The real helpers: the dashboard reads isPlainClick from here, and a
 	// second copy of that rule in this file would stop proving anything.
-	utils: await import( '/resources/ext.personalDashboard.common/utils.js' )
+	utils: await import( '/resources/ext.personalDashboard.common/utils.js' ),
+	// The real header, which the frame and the dialog render.
+	FocusedHeader: ( await import( '/resources/ext.personalDashboard.common/components/FocusedHeader.vue' ) ).default
 } ) );
 
 import Dashboard from '/resources/ext.personalDashboard.special/Dashboard.vue';

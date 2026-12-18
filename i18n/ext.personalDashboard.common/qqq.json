@@ -6,6 +6,7 @@
 			"Samwalton9 (WMF)"
 		]
 	},
+	"personal-dashboard-back-to-dashboard": "Accessible label for the link in a focused module page's header that returns to the dashboard the module was opened from.",
 	"personal-dashboard-multi-step-dialog-progress": "Current page indicator for the multi-step dialog.\n\nParameters:\n* $1 - Current page\n* $2 - Total pages",
 	"personal-dashboard-multi-step-dialog-next-button": "Text for the “Next” button, which navigates to the next page.",
 	"personal-dashboard-multi-step-dialog-previous-button": "Text for the “Previous” button, which navigates to the previous page.",

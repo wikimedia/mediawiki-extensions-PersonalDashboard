@@ -1,7 +1,7 @@
 import { afterEach, test, expect } from 'vitest';
 import { mount, enableAutoUnmount } from '@vue/test-utils';
 import FocusedFrame from '/resources/ext.personalDashboard.special/FocusedFrame.vue';
-import FocusedHeader from '/resources/ext.personalDashboard.special/FocusedHeader.vue';
+import FocusedHeader from '/resources/ext.personalDashboard.common/components/FocusedHeader.vue';
 import { FRAME_TARGET_ID } from '/resources/ext.personalDashboard.special/teleportTargets.js';
 
 // mountFrame() attaches to the real document so .focus() on mount has

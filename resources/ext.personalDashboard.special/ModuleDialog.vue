@@ -8,6 +8,7 @@
 				:title="title"
 				:back-href="backHref"
 				:actions-target-id="DIALOG_HEADER_TARGET_ID"
+				centered
 				@back="openInternal = false">
 			</focused-header>
 		</template>
@@ -19,7 +20,7 @@
 <script>
 const { defineComponent } = require( 'vue' );
 const { CdxDialog } = require( './codex.js' );
-const FocusedHeader = require( './FocusedHeader.vue' );
+const { FocusedHeader } = require( 'ext.personalDashboard.common' );
 const { DIALOG_TARGET_ID, DIALOG_HEADER_TARGET_ID } = require( './teleportTargets.js' );
 
 module.exports = defineComponent( {
@@ -63,7 +64,6 @@ module.exports = defineComponent( {
 
 <style lang="less">
 @import 'mediawiki.skin.variables.less';
-@import '../ext.personalDashboard.styles/variables.less';
 
 .personal-dashboard-dialog.cdx-dialog {
 	width: @size-full;
@@ -72,21 +72,11 @@ module.exports = defineComponent( {
 	max-height: none;
 	border: 0;
 
-	// FocusedHeader.vue draws the header and its divider. Remove the Codex header
-	// padding, and the divider that Codex adds when the body scrolls.
+	// FocusedHeader.vue draws the header, its divider and its padding. Remove the
+	// Codex header padding, and the divider that Codex adds when the body scrolls.
 	.cdx-dialog__header {
 		border-bottom: 0;
 		padding: @spacing-0;
-	}
-
-	// On the header itself, so the divider spans the full width.
-	.personal-dashboard-focused-header {
-		padding: @personal-dashboard-focused-header-padding;
-
-		// The design centers the title.
-		&__title {
-			.personal-dashboard-centered-header-title();
-		}
 	}
 
 	// 16px on every side, as in the design, not the Codex dialog padding. A long

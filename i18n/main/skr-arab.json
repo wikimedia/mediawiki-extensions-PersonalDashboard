@@ -1,8 +1,14 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
-	"personal-dashboard-beta-info-chip-text": "ازمائشی"
+	"personal-dashboard-back-to-dashboard": "ڈیش بورڈ تے واپس ونڄو",
+	"personal-dashboard-beta-info-chip-text": "ازمائشی",
+	"personal-dashboard-desc": "منتظماں کیتے ہک تجرباتی ڈیش بورڈ",
+	"personal-dashboard-module-no-js-fallback": "ایں ڈیش بورڈ دے کجھ حصے نئیں ݙسدے جے تائیں تہاݙے براؤزر وچ JavaScript فعال نہ ہووے۔",
+	"personal-dashboard-open-module": "ایہ ماڈیول کھولو",
+	"personal-dashboard-survey-text": "[$1 رائے ونڈو]"
 }

@@ -1,0 +1,34 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"rest-module-personaldashboard.v0-title": "ذاتی ڈیش بورڈ API",
+	"rest-module-personaldashboard.v0-desc": "PersonalDashboard ماڈیولاں کیتے حالے سرگرمی دیاں فیڈاں",
+	"personal-dashboard-rest-endpoint-summary-feed": "منگے ڳئے ماخذاں توں فیڈ شے گھنو",
+	"personal-dashboard-rest-endpoint-desc-feed": "منگے ڳئے ماخذاں توں گھدیاں ڳئیاں شے دی ملی جلی فیڈ واپس کریندے، نویں پہلے۔",
+	"personal-dashboard-rest-param-desc-feed-sources": "[فیڈ ماخذ](https://www.mediawiki.org/wiki/Extension:PersonalDashboard/API#Sources) جنہاں توں گھنݨا ہے، `|` نال الگ کیتے ڳئے۔ شے انہاں وچ برابر ونڈیاں ویندیاں ہن۔",
+	"personal-dashboard-rest-param-desc-feed-limit": "واپس کرݨ آلے شے دی زیادہ توں زیادہ گنتی",
+	"personal-dashboard-rest-param-desc-feed-continue": "پچھلے جواب توں مبہم ٹوکن، اوں ای فیڈ دا اڳلا صفحہ گھنݨ کیتے۔",
+	"personal-dashboard-rest-schema-desc-feed-items": "فیڈ، نویں پہلے، منگے ڳئے ماخذاں وچ برابر ونڈی ڳئی۔",
+	"personal-dashboard-rest-schema-desc-feed-continue": "اگلے صفحے کیتے `continue` دے طور تے واپس بھیجݨ آلا ٹوکن۔ ہر ماخذ مکمل تھیوݨ تے غائب۔",
+	"personal-dashboard-rest-property-desc-id": "ایں شے دا شناخت کنندہ، ہک جواب وچ ہر ماخذ وچ منفرد۔",
+	"personal-dashboard-rest-property-desc-feedorigin": "فیڈ ذریعے دا ناں جتھوں ایہ آئٹم آیا۔",
+	"personal-dashboard-rest-property-desc-title": "صفحے دا عنوان جیہڑا ترمیم کیتا ڳیا۔",
+	"personal-dashboard-rest-property-desc-revid": "ایں ترمیم دی ریویژن ID۔",
+	"personal-dashboard-rest-property-desc-pageid": "اوں صفحے دی ID جیہڑا ترمیم کیتا ڳیا۔",
+	"personal-dashboard-rest-property-desc-old-revid": "اوہ ریویژن ID جتھوں ایہ ترمیم کیتی ڳئی، یا `null` جے ترمیم صفحہ بݨایا۔",
+	"personal-dashboard-rest-property-desc-user": "اوں ورتکار دا ناں جیں ترمیم کیتی، یا انہاں دا IP پتہ جے او لاگ ان نئیں ہن۔",
+	"personal-dashboard-rest-property-desc-timestamp": "جݙاں ترمیم کیتی ڳئی، ISO 8601 فارمیٹ وچ۔",
+	"personal-dashboard-rest-property-desc-newlen": "ترمیم توں بعد صفحے دا حجم، بائٹس وچ۔",
+	"personal-dashboard-rest-property-desc-oldlen": "ترمیم توں پہلے صفحے دا حجم، بائٹس وچ۔",
+	"personal-dashboard-rest-property-desc-parsedcomment": "ترمیم خلاصہ تجزیہ شدہ HTML دے طور تے۔ خالی جے خلاصہ تہاڈے توں لُکایا ڳیا ہووے۔",
+	"personal-dashboard-rest-property-desc-description": "صفحے دی مختصر تفصیل۔ خالی جے صفحے دی کوئی نہ ہووے۔",
+	"personal-dashboard-rest-property-desc-minor": "آیا ترمیم معمولی نشان زد کیتی ڳئی ہئی۔",
+	"personal-dashboard-rest-property-desc-bot": "آیا ترمیم بوٹ نے کیتی ہئی۔",
+	"personal-dashboard-rest-property-desc-new": "آیا ترمیم صفحہ بݨایا۔",
+	"personal-dashboard-rest-property-desc-tags": "ترمیم تے لاگو تبدیلی ٹیگ۔",
+	"personal-dashboard-rest-property-desc-oresscores": "ترمیم کیتے مشین لرننگ سکور، ماڈل تے کلاس دے مطابق۔ خالی جے ترمیم دا کوئی نہ ہووے۔",
+	"personal-dashboard-rest-feed-bad-continue": "continue قدر اتھاں ورتی نئیں ونڄ سڳدی۔ اوندے بغیر فیڈ دوبارہ منگو۔"
+}

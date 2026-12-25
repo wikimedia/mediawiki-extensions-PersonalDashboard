@@ -1,8 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
-	"personal-dashboard-beta-info-chip-text": "ازمائشی"
+	"personal-dashboard-beta-info-chip-text": "ازمائشی",
+	"personal-dashboard-desc": "منتظماں کیتے ہک تجرباتی ڈیش بورڈ",
+	"personal-dashboard-survey-text": "[$1 رائے ونڈو]"
 }

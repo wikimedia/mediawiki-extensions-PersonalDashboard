@@ -8,5 +8,6 @@
 	"personal-dashboard-beta-info-chip-text": "Bêta",
 	"personal-dashboard-desc": "Tableau de bord expérimental pour les patrouilleurs",
 	"personal-dashboard-module-no-js-fallback": "Certaines parties de ce tableau de bord ne s'affichent que si JavaScript est activé dans votre navigateur.",
-	"personal-dashboard-open-module": "Ouvrir ce module"
+	"personal-dashboard-open-module": "Ouvrir ce module",
+	"personal-dashboard-survey-text": "[$1 Partager un commentaire]"
 }

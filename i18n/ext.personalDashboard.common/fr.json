@@ -9,5 +9,10 @@
 	"personal-dashboard-multi-step-dialog-progress": "$1 sur $2",
 	"personal-dashboard-multi-step-dialog-next-button": "Suivant",
 	"personal-dashboard-multi-step-dialog-previous-button": "Précédent",
-	"personal-dashboard-multi-step-dialog-got-it-button": "Compris !"
+	"personal-dashboard-multi-step-dialog-got-it-button": "Compris !",
+	"personal-dashboard-feed-error": "Erreur $1",
+	"personal-dashboard-feed-incomplete": "Impossible de charger ce contenu pour le moment. Veuillez réessayer plus tard.",
+	"personal-dashboard-feed-load-more": "Afficher plus",
+	"personal-dashboard-feed-loading-more": "Chargement en cours…",
+	"personal-dashboard-feed-show-less": "Afficher moins"
 }

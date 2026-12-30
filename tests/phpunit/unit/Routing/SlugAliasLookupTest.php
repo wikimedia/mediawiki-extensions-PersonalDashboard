@@ -7,7 +7,7 @@ namespace MediaWiki\Extension\PersonalDashboard\Tests\Unit\Routing;
 use MediaWiki\Config\HashConfig;
 use MediaWiki\Extension\PersonalDashboard\Routing\SlugAliasLookup;
 use MediaWiki\Language\Language;
-use MediaWiki\Languages\LanguageFallback;
+use MediaWiki\Language\LanguageFallback;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWikiUnitTestCase;

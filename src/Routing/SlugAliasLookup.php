@@ -6,7 +6,7 @@ namespace MediaWiki\Extension\PersonalDashboard\Routing;
 
 use MediaWiki\Config\Config;
 use MediaWiki\Language\Language;
-use MediaWiki\Languages\LanguageFallback;
+use MediaWiki\Language\LanguageFallback;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Registration\ExtensionRegistry;
 use Psr\Log\LoggerInterface;

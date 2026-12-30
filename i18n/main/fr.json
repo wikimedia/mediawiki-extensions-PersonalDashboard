@@ -12,5 +12,6 @@
 	"personal-dashboard-module-no-js-fallback": "Certaines parties de ce tableau de bord ne s'affichent que si JavaScript est activé dans votre navigateur.",
 	"personal-dashboard-open-module": "Ouvrir ce module",
 	"personal-dashboard-specialpage-title": "{{GENDER:$1|Bonjour}}, {{bidi:$1}} !",
+	"personal-dashboard-survey-text": "[$1 Partager un commentaire]",
 	"tooltip-pt-personaldashboard": "{{GENDER:|Votre}} tableau de bord personnel"
 }

@@ -10,5 +10,6 @@
 	"personal-dashboard-link-title": "Tableau de bord",
 	"personal-dashboard-module-no-js-fallback": "Veuillez activer JavaScript pour voir cet élément.",
 	"personal-dashboard-specialpage-title": "{{GENDER:$1|Bonjour}}, {{bidi:$1}} !",
+	"personal-dashboard-survey-text": "[$1 Partager un commentaire]",
 	"tooltip-pt-personaldashboard": "{{GENDER:|Votre}} tableau de bord personnel"
 }
